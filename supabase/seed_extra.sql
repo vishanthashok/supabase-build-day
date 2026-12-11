@@ -21,12 +21,12 @@ insert into verdicts (idea, score, status, roasts, created_at) values
   now() - interval '2 hours 50 minutes'
 ),
 (
-  'Uber for walking',
+  'Strava for doomscrolling',
   4, 'DEAD',
   '[
-    {"vc_name": "The Tier-1 Partner", "roast": "You disrupted legs. Legs remain undefeated.", "score": 3},
-    {"vc_name": "The Crypto Bro", "roast": "Walk-to-earn? Already died twice. You''re late to your own funeral.", "score": 8},
-    {"vc_name": "Your Mom", "roast": "I walked you everywhere for six years and nobody paid me.", "score": 1}
+    {"vc_name": "The Tier-1 Partner", "roast": "Congrats on gamifying the one habit every user is trying to quit.", "score": 3},
+    {"vc_name": "The Crypto Bro", "roast": "Scroll-to-earn? I''d be a billionaire. I''m not. Pass.", "score": 8},
+    {"vc_name": "Your Mom", "roast": "Your personal best is six hours on the couch. I''m not giving you a medal for that.", "score": 1}
   ]'::jsonb,
   now() - interval '2 hours 40 minutes'
 ),
@@ -121,12 +121,12 @@ insert into verdicts (idea, score, status, roasts, created_at) values
   now() - interval '1 hour 10 minutes'
 ),
 (
-  'Smart fridge that posts your snacks to Twitter',
+  'Smart mirror that reads your git blame out loud',
   6, 'DEAD',
   '[
-    {"vc_name": "The Tier-1 Partner", "roast": "A privacy breach with an ice maker.", "score": 5},
-    {"vc_name": "The Crypto Bro", "roast": "Nobody wants to see 3 a.m. string cheese, bro. Not even me.", "score": 9},
-    {"vc_name": "Your Mom", "roast": "Everyone will know you eat cereal for dinner. Everyone already knows.", "score": 4}
+    {"vc_name": "The Tier-1 Partner", "roast": "A $900 mirror that makes engineers cry before coffee. Hard pass.", "score": 5},
+    {"vc_name": "The Crypto Bro", "roast": "My git blame is just ''fix'' 400 times. Nobody needs to hear that.", "score": 9},
+    {"vc_name": "Your Mom", "roast": "I don''t need a mirror to tell me whose fault it is. It''s yours, honey.", "score": 4}
   ]'::jsonb,
   now() - interval '1 hour'
 ),
@@ -141,12 +141,12 @@ insert into verdicts (idea, score, status, roasts, created_at) values
   now() - interval '50 minutes'
 ),
 (
-  'Yelp for meetings that should have been emails',
+  'Jira, but for planning your wedding',
   38, 'DEAD',
   '[
-    {"vc_name": "The Tier-1 Partner", "roast": "Huge pain point. Zero budget holder will approve rating their own meetings.", "score": 39},
-    {"vc_name": "The Crypto Bro", "roast": "One star. This pitch should have been a tweet.", "score": 34},
-    {"vc_name": "Your Mom", "roast": "Your father would love this. He hasn''t enjoyed a meeting since 1994.", "score": 41}
+    {"vc_name": "The Tier-1 Partner", "roast": "Nothing says romance like a sprint retro about the seating chart.", "score": 39},
+    {"vc_name": "The Crypto Bro", "roast": "Marriage is the ultimate HODL. Jira is the ultimate rug. Pick one.", "score": 34},
+    {"vc_name": "Your Mom", "roast": "Ticket number one: find someone to marry. Status: still in backlog.", "score": 41}
   ]'::jsonb,
   now() - interval '40 minutes'
 );
