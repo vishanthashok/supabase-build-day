@@ -1,34 +1,17 @@
 import { ImageResponse } from "next/og";
+import { SITE_URL, SUPABASE_ANON_KEY, SUPABASE_URL, type Roast, type Verdict } from "@/lib/supabase";
 
 export const runtime = "edge";
-
-type Roast = { vc_name: string; roast: string; score: number };
-type Verdict = {
-  id: string;
-  idea: string;
-  score: number;
-  status: "DEAD" | "SURVIVED";
-  roasts: Roast[] | null;
-  created_at: string;
-};
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 
-function siteUrl(req: Request): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return explicit.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return new URL(req.url).host;
-}
+const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 async function fetchVerdict(id: string): Promise<Verdict | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
   const res = await fetch(
-    `${url}/rest/v1/verdicts?id=eq.${encodeURIComponent(id)}&select=*&limit=1`,
-    { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" }
+    `${SUPABASE_URL}/rest/v1/verdicts?id=eq.${encodeURIComponent(id)}&select=*&limit=1`,
+    { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }, cache: "no-store" }
   );
   if (!res.ok) return null;
   const rows = (await res.json()) as Verdict[];
@@ -136,7 +119,7 @@ function Fallback(message: string, host: string) {
 }
 
 export async function GET(req: Request) {
-  const host = siteUrl(req);
+  const host = SITE_HOST;
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return Fallback("Paste your startup idea. Get roasted.", host);
 
