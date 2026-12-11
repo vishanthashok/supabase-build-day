@@ -73,7 +73,7 @@ export default function VerdictCard({ v, animate = false }: { v: Verdict; animat
             </span>
           )}
         </div>
-        <p className="max-w-xl break-words text-xl font-extrabold leading-snug sm:text-2xl">&ldquo;{v.idea}&rdquo;</p>
+        <p className="w-full min-w-0 max-w-xl break-words [overflow-wrap:anywhere] text-xl font-extrabold leading-snug sm:text-2xl">&ldquo;{v.idea}&rdquo;</p>
         <div className="mt-4 flex items-baseline gap-1">
           <span className={`text-8xl font-black tabular-nums tracking-tighter ${accent}`}>{score}</span>
           <span className="text-xl font-bold text-ink/40">/100</span>
@@ -100,7 +100,7 @@ export default function VerdictCard({ v, animate = false }: { v: Verdict; animat
                   {r.score}
                 </span>
               </div>
-              <p className="mt-1 text-base font-medium leading-snug sm:text-lg">{r.roast}</p>
+              <p className="mt-1 break-words [overflow-wrap:anywhere] text-base font-medium leading-snug sm:text-lg">{r.roast}</p>
             </div>
           </li>
         ))}
