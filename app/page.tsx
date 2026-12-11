@@ -13,12 +13,12 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="mx-auto max-w-2xl space-y-14 px-4 py-10 sm:py-16">
+    <main className="mx-auto max-w-[720px] space-y-16 px-5 py-12 sm:py-20">
       <header className="space-y-3 text-center">
-        <h1 className="text-6xl font-black uppercase leading-none tracking-tight sm:text-8xl">
-          Kill My <span className="text-red-600">Idea</span>
+        <h1 className="text-[3.25rem] font-black uppercase leading-[0.9] tracking-tighter sm:text-8xl">
+          <span aria-hidden>💀 </span>Kill My <span className="text-dead">Idea</span>
         </h1>
-        <p className="text-lg font-semibold text-neutral-400 sm:text-xl">
+        <p className="text-lg font-semibold text-ink/60 sm:text-xl">
           Paste your startup idea. Three AI VCs decide if it lives or dies.
         </p>
       </header>

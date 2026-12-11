@@ -29,15 +29,15 @@ export default async function VerdictPage({ params }: { params: Promise<{ id: st
   const v = await getVerdict(id);
   if (!v) notFound();
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 py-10">
+    <main className="mx-auto max-w-[720px] space-y-6 px-5 py-10">
       <Link href="/" className="text-2xl font-black uppercase tracking-tight">
-        Kill My <span className="text-red-600">Idea</span>
+        Kill My <span className="text-dead">Idea</span>
       </Link>
       <VerdictCard v={v} animate />
       <ShareButton id={v.id} />
       <Link
         href="/"
-        className="block w-full rounded-2xl bg-red-600 px-6 py-4 text-center text-xl font-black uppercase tracking-wider hover:bg-red-500"
+        className="block w-full rounded-2xl bg-dead px-6 py-4 text-center text-xl font-black uppercase tracking-wider hover:brightness-110"
       >
         Pitch your own idea
       </Link>
