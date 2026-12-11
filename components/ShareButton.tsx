@@ -2,23 +2,33 @@
 import { useState } from "react";
 
 export default function ShareButton({ id }: { id: string }) {
-  const [copied, setCopied] = useState(false);
+  const [toast, setToast] = useState(0);
   async function share() {
     const url = `${window.location.origin}/v/${id}`;
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setToast((t) => t + 1);
     } catch {
       window.prompt("Copy this link:", url);
     }
   }
   return (
-    <button
-      onClick={share}
-      className="w-full rounded-2xl border-2 border-white px-6 py-3 text-lg font-black uppercase tracking-wider hover:bg-white hover:text-black"
-    >
-      {copied ? "Link copied" : "Share verdict"}
-    </button>
+    <>
+      <button
+        onClick={share}
+        className="min-h-14 w-full rounded-3xl border-2 border-ink/80 px-6 py-3 text-lg font-black uppercase tracking-wide transition hover:bg-ink hover:text-black"
+      >
+        Share verdict
+      </button>
+      {toast > 0 && (
+        <div
+          key={toast}
+          role="status"
+          className="toast fixed bottom-6 left-1/2 z-50 rounded-full bg-ink px-5 py-3 font-bold text-black shadow-xl"
+        >
+          Copied ✓ Link is on your clipboard
+        </div>
+      )}
+    </>
   );
 }

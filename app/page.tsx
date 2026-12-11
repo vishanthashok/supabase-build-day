@@ -25,7 +25,7 @@ export default async function Home() {
       <Pitch />
       <Leaderboard top={(top.data ?? []) as Verdict[]} bottom={(bottom.data ?? []) as Verdict[]} />
       <Graveyard initial={(latest.data ?? []) as Verdict[]} />
-      <footer className="pb-6 text-center text-sm text-neutral-600">Built with Supabase. No feelings were spared.</footer>
+      <footer className="pb-6 text-center text-sm text-ink/30">Built with Supabase. No feelings were spared.</footer>
     </main>
   );
 }
