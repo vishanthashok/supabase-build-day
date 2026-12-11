@@ -32,7 +32,10 @@ export default async function Home() {
       <Pitch />
       <Leaderboard top={(top.data ?? []) as Verdict[]} bottom={(bottom.data ?? []) as Verdict[]} />
       <Graveyard initial={(latest.data ?? []) as Verdict[]} />
-      <footer className="pb-6 text-center text-sm text-ink/30">Built with Supabase. No feelings were spared.</footer>
+      <footer className="space-y-2 pb-6 text-center text-sm text-ink/30">
+        <a href="/leaderboard" className="inline-flex min-h-11 items-center font-bold text-ink/60 underline underline-offset-4 hover:text-ink">Live hackathon leaderboard →</a>
+        <p>Built with Supabase. No feelings were spared.</p>
+      </footer>
     </main>
   );
 }
