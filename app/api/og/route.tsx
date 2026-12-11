@@ -133,8 +133,8 @@ export async function GET(req: Request) {
 
   const dead = verdict.status !== "SURVIVED";
   const roast = bestRoast(parseRoasts(verdict.roasts), dead);
-  const idea = truncate(verdict.idea ?? "", 110);
-  const ideaSize = idea.length > 70 ? 48 : idea.length > 40 ? 60 : 72;
+  const idea = truncate(verdict.idea ?? "", 80);
+  const ideaSize = idea.length > 55 ? 40 : idea.length > 30 ? 52 : 64;
   const accent = dead ? "#ef4444" : "#22c55e";
 
   return new ImageResponse(
@@ -159,6 +159,7 @@ export async function GET(req: Request) {
             <div
               style={{
                 display: "flex",
+                flexShrink: 0,
                 fontSize: ideaSize,
                 fontWeight: 800,
                 lineHeight: 1.1,
@@ -167,8 +168,8 @@ export async function GET(req: Request) {
             >
               {`“${idea}”`}
             </div>
-            <div style={{ display: "flex", alignItems: "baseline", marginTop: 28 }}>
-              <div style={{ display: "flex", fontSize: 96, fontWeight: 900, color: accent }}>
+            <div style={{ display: "flex", flexShrink: 0, alignItems: "baseline", marginTop: 16 }}>
+              <div style={{ display: "flex", fontSize: 80, fontWeight: 900, color: accent }}>
                 {String(verdict.score)}
               </div>
               <div style={{ display: "flex", fontSize: 40, color: "#71717a", marginLeft: 8 }}>/100</div>
@@ -178,13 +179,14 @@ export async function GET(req: Request) {
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  marginTop: 20,
+                  flexShrink: 0,
+                  marginTop: 16,
                   paddingLeft: 20,
                   borderLeft: `6px solid ${accent}`,
                 }}
               >
-                <div style={{ display: "flex", fontSize: 28, color: "#e4e4e7", lineHeight: 1.3 }}>
-                  {`“${truncate(roast.roast ?? "", 160)}”`}
+                <div style={{ display: "flex", fontSize: 26, color: "#e4e4e7", lineHeight: 1.3 }}>
+                  {`“${truncate(roast.roast ?? "", 100)}”`}
                 </div>
                 <div style={{ display: "flex", fontSize: 22, color: "#a1a1aa", marginTop: 8 }}>
                   {`— ${roast.vc_name}`}
