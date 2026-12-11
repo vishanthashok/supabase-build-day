@@ -21,7 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!v) return { title: "Kill My Idea" };
   const title = `${v.status === "DEAD" ? "RIP" : "FUNDED"} ${v.score}/100: "${v.idea}" | Kill My Idea`;
   const description = v.roasts.map((r) => `${r.vc_name}: ${r.roast}`).join(" ");
-  return { title, description, openGraph: { title, description }, twitter: { card: "summary", title, description } };
+  const image = { url: `/api/og?id=${v.id}`, width: 1200, height: 630, alt: title };
+  return {
+    title,
+    description,
+    openGraph: { title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
 }
 
 export default async function VerdictPage({ params }: { params: Promise<{ id: string }> }) {
