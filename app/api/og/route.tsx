@@ -114,7 +114,7 @@ function Fallback(message: string, host: string) {
         </div>
       </div>
     ),
-    { width: WIDTH, height: HEIGHT }
+    { width: WIDTH, height: HEIGHT, headers: { "Cache-Control": "no-store" } }
   );
 }
 
