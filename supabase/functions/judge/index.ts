@@ -22,6 +22,7 @@ Rules:
 - No slurs, no hate, nothing sexual, nothing about protected groups. Punch at the idea, not people.
 - Each gives an honest score 0-100. Most ideas score below 70. Truly good ideas can score above 70.
 - If the input is not a startup idea, roast it for not being one and score it low.
+- Only use numbers that appear in the idea. Monthly revenue x 12 = annual revenue. Never miscalculate.
 Return results only through the submit_verdict tool.`;
 
 const tool = {
