@@ -8,7 +8,14 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const [latest, top, bottom] = await Promise.all([
     supabase.from("verdicts").select("*").order("created_at", { ascending: false }).limit(30),
-    supabase.from("verdicts").select("*").order("score", { ascending: false }).order("created_at").limit(5),
+    supabase
+      .from("verdicts")
+      .select("*")
+      .eq("status", "SURVIVED")
+      .gte("score", 70)
+      .order("score", { ascending: false })
+      .order("created_at")
+      .limit(5),
     supabase.from("verdicts").select("*").order("score", { ascending: true }).order("created_at").limit(5),
   ]);
 

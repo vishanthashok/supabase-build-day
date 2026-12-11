@@ -17,6 +17,7 @@ function Col({ title, rows, good }: { title: string; rows: Verdict[]; good: bool
             </Link>
           </li>
         ))}
+        {rows.length === 0 && <li className="px-2 text-ink/40">{good ? "No survivors yet." : "No deaths yet."}</li>}
       </ol>
     </div>
   );
